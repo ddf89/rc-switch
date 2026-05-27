@@ -514,7 +514,9 @@ void RCSwitch::send(unsigned long long code, unsigned int length) {
       else
         this->transmit(protocol.zero);
     }
+#if not defined( RCSwitchDisableSyncBit )
     this->transmit(protocol.syncFactor);
+#endif
   }
 
   // Disable transmit after sending (i.e., for inverted protocols)
